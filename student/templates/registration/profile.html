@@ -1,0 +1,134 @@
+{%extends 'base.html'%}
+{%block first%}
+<style>
+        body {
+            {%load static %}
+            background: url("{% static 'images/ram.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            min-height: 100vh;
+        }
+    </style>
+{%endblock%}
+{%block third%}
+
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-semibold">
+                    Student Details
+                </div>
+
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Name</label>
+                                {{ form.name }}
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Age</label>
+                                {{ form.age }}
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Class</label>
+                                {{ form.Class }}
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label class="form-label">Address</label>
+                            {{ form.address }}
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+                                {{ form.phone }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                {{ form.email }}
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mt-4">
+                            update profile
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}
+{% block second%}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+          <h4 class="mb-0">Student Profile</h4>
+        </div>
+
+        <div class="card-body p-4">
+          {% if data %}
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-semibold">Name</div>
+            <div class="col-sm-8">{{ data.name }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-semibold">Age</div>
+            <div class="col-sm-8">{{ data.age }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-semibold">Class</div>
+            <div class="col-sm-8">{{ data.Class }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-semibold">Address</div>
+            <div class="col-sm-8">{{ data.address }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-semibold">Phone</div>
+            <div class="col-sm-8">{{ data.phone }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-semibold">Email</div>
+            <div class="col-sm-8">{{ data.email }}</div>
+          </div>
+
+          {% else %}
+          <div class="alert alert-warning text-center">
+            Profile not created yet.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+ {%endblock%}

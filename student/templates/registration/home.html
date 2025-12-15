@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}
+<title>Homes</title>
+{% endblock %}
+{% block first %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand" href="{% url 'student:profile'%}">Profile</a>
+
+    <!-- Toggle button (mobile) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarMain" aria-controls="navbarMain"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse" id="navbarMain">
+
+      <!-- Left links -->
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          {% if  not user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'student:login'%}">Login</a>
+        </li>
+          {%endif%}
+        {% if  not user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{%url 'student:register'%}">register</a>
+        </li>
+          {%endif%}
+        <li class="nav-item">
+          <a class="nav-link" href="{%url 'student:details'%}">students</a>
+        </li>
+
+      </ul>
+
+      <!-- Right search form -->
+
+    </div>
+  </div>
+</nav>
+
+
+{%endblock %}
+{% block second %}
+{%load static%}
+    <style>
+        body {
+            background-image: url("{% static 'images/ram.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+        }
+        </style>
+<body class="vh-100 text-white">
+    {% if user.is_authenticated %}
+    <div class="container-fluid vh-100 d-flex justify-content-center align-items-center">
+        <h1 class="fw-bold text-white text-center bg-dark bg-opacity-50 px-4 py-3 rounded">
+            Hello, {{ user.username }}
+        </h1>
+    </div>
+    {% endif %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+
+
+            <!-- Right side -->
+            {% if user.is_authenticated %}
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item me-3 text-light small">
+                    Hi, {{ user.username }}
+                </li>
+
+                <li class="nav-item">
+                    <form method="post" action="{% url 'student:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
+
+</body>
+
+
+{% endblock %}

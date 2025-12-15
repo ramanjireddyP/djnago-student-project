@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    {% block title %}<title>Home</title>{% endblock %}
+
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {%load static%}
+
+</head>
+
+<body>
+
+{% block first %}{% endblock %}
+{% block second %}{% endblock %}
+{% block third %}{% endblock %}
+
+</body>
+</html>

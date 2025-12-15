@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block first %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-semibold">
+                    Student Registration Details
+                </div>
+                 <form class="d-flex" role="search" method="get" action="{%url 'student:search'%}">
+
+        <input class="form-control me-2" type="search"
+               placeholder="Search" aria-label="Search" name="search">
+        <button class="btn btn-outline-light" type="submit">
+          Search
+        </button>
+      </form>
+
+                <ul class="list-group list-group-flush">
+                    {% for d in data %}
+                    <li class="list-group-item d-flex align-items-center">
+                        <span class="badge bg-secondary me-3">
+                            {{ forloop.counter }}
+                        </span>
+                        <span class="fw-medium">
+                            {{ d.username }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
